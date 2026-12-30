@@ -15,7 +15,7 @@ Fill in the required values below, then run `pnpm dev` and open <http://localhos
 
 ## Required environment variables
 
-Configure these values in `.env.local` locally and in Vercel **Project Settings → Environment Variables** for Preview and Production:
+Keep server-only credentials in `.env.local` for local development and configure them in Vercel **Project Settings → Environment Variables** for Preview and Production. `.env.local` is ignored by Git; Vercel cannot read your local file, so add the values separately in the Vercel project settings:
 
 | Variable | Purpose |
 | --- | --- |
@@ -35,7 +35,7 @@ Configure these values in `.env.local` locally and in Vercel **Project Settings 
 | `APPWRITE_BUCKET_ID` | Appwrite storage bucket ID; required for media upload/delete |
 | `APPWRITE_API_KEY` | Server-only Appwrite API key; required for media upload/delete |
 
-Do not prefix secrets with `NEXT_PUBLIC_`, commit credentials, or put service-account JSON in the repository. If a service-account key has ever been committed or shared, revoke it in Google Cloud IAM and issue a replacement; removing the file from the current checkout does not remove it from Git history. In Firebase Authentication, add the deployed Vercel hostname to **Authorized domains**. Apply `supabase/migrations/20261230_admin_dashboard_prerequisites.sql` to the target Supabase project before using admin features.
+Keep `FIREBASE_SERVICE_ACCOUNT_JSON` (or its split fields), `SUPABASE_SERVICE_ROLE_KEY`, and `APPWRITE_API_KEY` server-only: do not prefix them with `NEXT_PUBLIC_`, commit `.env.local`, or put service-account JSON in the repository. If a service-account key has ever been committed or shared, revoke it in Google Cloud IAM and issue a replacement; removing the file from the current checkout does not remove it from Git history. In Firebase Authentication, add the deployed Vercel hostname to **Authorized domains**. Apply `supabase/migrations/20261230_admin_dashboard_prerequisites.sql` to the target Supabase project before using admin features.
 
 ## Build and deploy
 
