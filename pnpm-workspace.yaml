@@ -3,3 +3,6 @@ allowBuilds:
   protobufjs: true
   sharp: false
   unrs-resolver: false
+
+overrides:
+  'jwks-rsa>jose': '^5.9.6'
