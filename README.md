@@ -4,7 +4,7 @@ A Next.js admin console for managing Trippii users and content. Authentication u
 
 ## Local setup
 
-Use Node.js 20.9 or newer and pnpm 12 (see `package.json`). Install dependencies and create a local environment file from `.env.example`:
+Use Node.js 22.12 or newer (24.x recommended; required by `firebase-admin` 14 and `jwks-rsa` 4) and pnpm 12 (see `package.json`). Install dependencies and create a local environment file from `.env.example`:
 
 ```bash
 pnpm install --frozen-lockfile
