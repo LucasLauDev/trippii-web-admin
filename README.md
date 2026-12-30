@@ -1,6 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Trippii Web Admin
 
-## Getting Started
+A Next.js admin console for managing Trippii users and content. Authentication uses Firebase Auth in the browser and Firebase Admin session cookies on the server; privileged database access uses the Supabase service-role key.
+
+## Local setup
+
+Use Node.js 20.9 or newer and pnpm 12 (see `package.json`). Install dependencies and create a local environment file from `.env.example`:
+
+```bash
+pnpm install --frozen-lockfile
+Copy-Item .env.example .env.local
+```
+
+Fill in the required values below, then run `pnpm dev` and open <http://localhost:3000>.
+
+## Required environment variables
+
+Configure these values in `.env.local` locally and in Vercel **Project Settings → Environment Variables** for Preview and Production:
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_FIREBASE_API_KEY` | Firebase browser app |
+| `NEXT_PUBLIC_FIREBASE_APP_ID` | Firebase browser app |
+| `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID` | Firebase browser app |
+| `NEXT_PUBLIC_FIREBASE_PROJECT_ID` | Firebase browser app |
+| `FIREBASE_SERVICE_ACCOUNT_JSON` | Full Firebase service-account JSON for the Admin SDK (recommended), or use the three split variables below |
+| `FIREBASE_PROJECT_ID` | Firebase Admin project ID (split-variable option) |
+| `FIREBASE_CLIENT_EMAIL` | Firebase Admin service-account email (split-variable option) |
+| `FIREBASE_PRIVATE_KEY` | Firebase Admin private key, preserving newlines or using `\\n` (split-variable option) |
+| `ADMIN_ALLOWLIST_EMAILS` | Comma-separated admin email bootstrap list; the app assigns custom admin claims to allowlisted users at sign-in |
+| `SUPABASE_URL` | Supabase project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only Supabase service role key |
+| `APPWRITE_ENDPOINT` | Appwrite endpoint; required for media upload/delete |
+| `APPWRITE_PROJECT_ID` | Appwrite project ID; required for media upload/delete |
+| `APPWRITE_BUCKET_ID` | Appwrite storage bucket ID; required for media upload/delete |
+| `APPWRITE_API_KEY` | Server-only Appwrite API key; required for media upload/delete |
+
+Do not prefix secrets with `NEXT_PUBLIC_`, commit credentials, or put service-account JSON in the repository. If a service-account key has ever been committed or shared, revoke it in Google Cloud IAM and issue a replacement; removing the file from the current checkout does not remove it from Git history. In Firebase Authentication, add the deployed Vercel hostname to **Authorized domains**. Apply `supabase/migrations/20261230_admin_dashboard_prerequisites.sql` to the target Supabase project before using admin features.
+
+## Build and deploy
+
+```bash
+pnpm lint
+pnpm exec tsc --noEmit
+pnpm build
+```
+
+In Vercel, import the repository with the project root set to this directory, keep the Next.js framework preset, configure the environment variables above, and deploy. The Vercel build command should be `pnpm build`; do not add a static export because API route handlers and session cookies require a server runtime.
 
 First, run the development server:
 

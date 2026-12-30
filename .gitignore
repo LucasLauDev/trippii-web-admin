@@ -20,6 +20,9 @@
 # production
 /build
 
+# Firebase service-account credentials (never commit private keys)
+*firebase-adminsdk*.json
+
 # misc
 .DS_Store
 *.pem
