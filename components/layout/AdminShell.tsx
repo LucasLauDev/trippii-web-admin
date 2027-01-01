@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -18,7 +19,6 @@ import {
   LogOut,
   Menu,
   X,
-  Compass,
   Loader2,
 } from "lucide-react";
 import { useAdminAuth } from "@/components/auth/AdminAuthProvider";
@@ -96,9 +96,14 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     <div className="flex flex-col h-full max-h-dvh bg-slate-950 text-slate-200 w-72 max-w-[85vw] lg:w-64 shrink-0">
       <div className="h-16 px-5 flex items-center justify-between border-b border-slate-800/80">
         <Link href="/" className="flex items-center gap-2.5" onClick={() => setMobileOpen(false)}>
-          <div className="h-8 w-8 rounded-lg bg-emerald-600/20 border border-emerald-500/40 flex items-center justify-center">
-            <Compass className="h-5 w-5 text-emerald-400" />
-          </div>
+          <Image
+            src="/app_icon.png"
+            alt="Trippii logo"
+            width={32}
+            height={32}
+            className="h-8 w-8 rounded-lg object-cover shrink-0"
+            priority
+          />
           <div>
             <span className="font-bold text-white tracking-tight block leading-none">
               Trippii Admin

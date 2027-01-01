@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { signInWithEmailAndPassword, signOut } from "firebase/auth";
-import { ShieldAlert, Compass, Loader2, Lock, Mail } from "lucide-react";
+import { ShieldAlert, Loader2, Lock, Mail } from "lucide-react";
 import { getFirebaseClientAuth } from "@/lib/firebase/client";
 import { useAdminAuth } from "@/components/auth/AdminAuthProvider";
 
@@ -66,9 +67,14 @@ export default function LoginPage() {
         <div className="bg-white rounded-2xl shadow-2xl border border-slate-200/80 overflow-hidden">
           <div className="bg-emerald-900 px-8 py-7 text-white">
             <div className="flex items-center gap-3 mb-2">
-              <div className="h-10 w-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center">
-                <Compass className="h-6 w-6 text-emerald-300" />
-              </div>
+              <Image
+                src="/app_icon.png"
+                alt="Trippii logo"
+                width={40}
+                height={40}
+                className="h-10 w-10 rounded-xl object-cover shrink-0 shadow-sm"
+                priority
+              />
               <div>
                 <h1 className="text-xl font-bold tracking-tight">Trippii Admin</h1>
                 <p className="text-xs text-emerald-200/80">Sarawak Travel Operations Console</p>
